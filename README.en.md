@@ -457,17 +457,22 @@ try {
 }
 ```
 
-| Class (`Flashpi\Exception`)    | Status | Examples of `errorCode`                                      |
-| ------------------------------ | ------ | ------------------------------------------------------------ |
-| `BadRequestException`          | 400    | `malformed_json`, `invalid_idempotency_key`                  |
-| `AuthenticationException`      | 401    | `authentication_required`, `invalid_api_key`                 |
-| `PermissionDeniedException`    | 403    | `key_read_only`, `key_scope_mismatch`, `ip_not_allowed`      |
-| `NotFoundException`            | 404    | `not_found`                                                  |
-| `ConflictException`            | 409    | `sequential_already_used`, `ride_not_available`              |
-| `UnprocessableEntityException` | 422    | `validation_failed`, `total_mismatch`                        |
-| `RateLimitException`           | 429    | `demo_issuer_quota_exceeded`, `account_email_limit_reached`  |
-| `InternalServerException`      | 5xx    | `internal_error`                                             |
-| `ConnectionException`          | —      | no answer (network); `TimeoutException` when time ran out    |
+| Class (`Flashpi\Exception`)    | Status | Examples of `errorCode`                                                   |
+| ------------------------------ | ------ | ------------------------------------------------------------------------- |
+| `BadRequestException`          | 400    | `malformed_json`, `invalid_idempotency_key`                               |
+| `AuthenticationException`      | 401    | `authentication_required`, `invalid_api_key`                              |
+| `ApiException`                 | 402    | `insufficient_credits`                                                    |
+| `PermissionDeniedException`    | 403    | `key_read_only`, `key_scope_mismatch`, `ip_not_allowed`, `credits_frozen` |
+| `NotFoundException`            | 404    | `not_found`                                                               |
+| `ConflictException`            | 409    | `sequential_already_used`, `ride_not_available`                           |
+| `UnprocessableEntityException` | 422    | `validation_failed`, `total_mismatch`                                     |
+| `RateLimitException`           | 429    | `demo_issuer_quota_exceeded`, `account_email_limit_reached`               |
+| `InternalServerException`      | 5xx    | `internal_error`                                                          |
+| `ConnectionException`          | —      | no answer (network); `TimeoutException` when time ran out                 |
+
+`insufficient_credits` (402) arrives when the account has no credits left for a live document
+(test documents stay free) and `credits_frozen` (403) when its credits are on hold while Flashpi
+reviews a payment (contact soporte@flashpi.com.ec). The SDK retries neither.
 
 They all extend `FlashpiException`, which you also get when the configuration is missing:
 without `FLASHPI_API_KEY`, the first time you ask for the client; with a value that cannot be
