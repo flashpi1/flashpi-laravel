@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/flashpi1/flashpi-laravel/compare/v0.1.2...v0.2.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* the package needs PHP 8.3 or later and flashpi/flashpi-php 0.4. Apps on PHP 8.2 stay on 0.1.2.
+
+### Features
+
+* exports and the certificate and export webhooks of flashpi/flashpi-php 0.4 ([ed11d03](https://github.com/flashpi1/flashpi-laravel/commit/ed11d03caf29e29ef9828c8104a0fdd44aa9379d))
+
 ## [0.1.2](https://github.com/flashpi1/flashpi-laravel/compare/v0.1.1...v0.1.2) (2026-11-18)
 
 
