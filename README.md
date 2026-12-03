@@ -21,13 +21,12 @@ electrónica del SRI de Ecuador.
   un conflicto en `illuminate/*`; actualiza Laravel primero
   (`composer update laravel/framework -W`) o agrega `-W` a la instalación
   (`composer require flashpi/flashpi-laravel -W`).
-- PHP 8.2 o superior (Laravel 13 necesita PHP 8.3).
+- PHP 8.3 o superior.
 - El paquete instala [flashpi/flashpi-php](https://github.com/flashpi1/flashpi-php), el SDK
   oficial de PHP, que hace las llamadas a la API. Todo lo que explica su README (los tipos, los
-  reintentos, las listas) vale aquí. Composer elige su versión según tu versión de PHP: la 0.3 en
-  PHP 8.3 o superior, y la 0.1 en PHP 8.2. Desde su 0.3, el último pago de un comprobante puede ir
-  sin `amount`, y Flashpi le pone lo que falta del total
-  ([reglas](https://flashpi.com.ec/docs/documents/#totales)).
+  reintentos, las listas) vale aquí. El paquete usa su 0.4 o una versión posterior dentro de la
+  0.4. El último pago de un comprobante puede ir sin `amount`, y Flashpi le pone lo que falta del
+  total ([reglas](https://flashpi.com.ec/docs/documents/#totales)).
 
 ## Instalación
 
@@ -175,8 +174,9 @@ resultado llega por webhook.
 
 Cada método acepta, como último argumento, las opciones de esa petición: `idempotencyKey`,
 `timeout`, `maxRetries`, `language`, `correlationId` y `extraHeaders`. El resto de la API
-(emisores, certificados, endpoints de webhooks, eventos) está en `Flashpi::issuers()`,
-`Flashpi::issuerOnboardings()`, `Flashpi::webhookEndpoints()` y `Flashpi::events()`, como en el
+(emisores, certificados, exportaciones, endpoints de webhooks, eventos) está en
+`Flashpi::issuers()`, `Flashpi::issuerOnboardings()`, `Flashpi::exports()`,
+`Flashpi::webhookEndpoints()` y `Flashpi::events()`, como en el
 [README del SDK](https://github.com/flashpi1/flashpi-php/blob/main/README.md).
 
 ## Documentos
@@ -264,8 +264,8 @@ por el tipo del parámetro de `handle()`; también puedes registrarlos con
 `Event::listen(InvoiceAuthorized::class, MarkOrderInvoiced::class)`.
 
 Laravel elige los listeners por la clase del evento (y sus interfaces), no por su clase padre:
-un listener de `DocumentWebhookEvent`, `CertificateWebhookEvent`, `AccountWebhookEvent` o
-`WebhookEvent` nunca corre. Para varios tipos, pasa sus clases a
+un listener de `DocumentWebhookEvent`, `CertificateWebhookEvent`, `AccountWebhookEvent`,
+`ExportWebhookEvent` o `WebhookEvent` nunca corre. Para varios tipos, pasa sus clases a
 `Event::listen([InvoiceAuthorized::class, InvoiceRejected::class], ...)` (o un tipo unión en
 `handle()`), o escucha `WebhookReceived` y revisa `$event->type`.
 
@@ -286,7 +286,8 @@ final class MarkOrderInvoiced
 ```
 
 Cada evento trae `id`, `type`, `environment` (`test` o `live`), `createdAt`, `data` (el
-documento, el certificado o el envío de correo, como lo describió la API en ese momento),
+documento, el certificado, el envío de correo o la exportación, como lo describió la API en ese
+momento),
 `payload` (el cuerpo completo) y `webhookId`. Todas las clases están en
 `Flashpi\Laravel\Events`:
 
@@ -300,8 +301,9 @@ documento, el certificado o el envío de correo, como lo describió la API en es
 | `withholding.authorized`, `withholding.rejected`                   | `WithholdingAuthorized`, `WithholdingRejected`                     | El documento          |
 | `document.ride.generated`, `document.ride.failed`                  | `DocumentRideGenerated`, `DocumentRideFailed`                      | El documento          |
 | `document.email.sent`, `.delivered`, `.bounced`, `.complained`, `.failed` | `DocumentEmailSent`, `DocumentEmailDelivered`, `DocumentEmailBounced`, `DocumentEmailComplained`, `DocumentEmailFailed` | El documento |
-| `certificate.verified`, `.pending`, `.blocked`, `.revoked`, `.reactivated` | `CertificateVerified`, `CertificatePending`, `CertificateBlocked`, `CertificateRevoked`, `CertificateReactivated` | El certificado |
+| `certificate.verified`, `.pending`, `.blocked`, `.revoked`, `.reactivated`, `.deleted` | `CertificateVerified`, `CertificatePending`, `CertificateBlocked`, `CertificateRevoked`, `CertificateReactivated`, `CertificateDeleted` | El certificado |
 | `account.email_paused`, `account.email_resumed`                    | `AccountEmailPaused`, `AccountEmailResumed`                        | El envío de correo    |
+| `export.completed`, `export.failed`                                | `ExportCompleted`, `ExportFailed`                                  | La exportación        |
 | Cualquiera, también los que esta versión no conoce                 | `WebhookReceived`                                                  | Lo que envió la API   |
 
 `WebhookReceived` llega con cada entrega, antes del evento de su tipo: sirve para registrar

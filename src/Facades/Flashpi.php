@@ -10,6 +10,7 @@ use Flashpi\Resources\CreditNotes;
 use Flashpi\Resources\DebitNotes;
 use Flashpi\Resources\Documents;
 use Flashpi\Resources\Events;
+use Flashpi\Resources\Exports;
 use Flashpi\Resources\Invoices;
 use Flashpi\Resources\IssuerOnboardings;
 use Flashpi\Resources\Issuers;
@@ -43,10 +44,11 @@ use Illuminate\Support\Facades\Facade;
  * @method static Waybills waybills() Waybills (guías de remisión).
  * @method static Withholdings withholdings() Withholding receipts (comprobantes de retención).
  * @method static Documents documents() Every issued document, of any type: search, XML, RIDE (PDF) and email.
+ * @method static Exports exports() Bulk exports of an issuer's documents between two issue dates: a ZIP with their XML, their RIDE and an index.
  * @method static Issuers issuers() The issuers (RUCs) of the account, with their establishments, emission points and certificates.
  * @method static IssuerOnboardings issuerOnboardings() Creates an issuer from its .p12 certificate.
  * @method static WebhookEndpoints webhookEndpoints() The URLs Flashpi sends events to, with their deliveries.
- * @method static Events events() Events: what happened to documents, certificates and email sending.
+ * @method static Events events() Events: what happened to documents, certificates, email sending and exports.
  * @method static StatusResource status() The API's own status.
  * @method static Webhooks webhooks() Verify the signature of the webhooks you receive.
  * @method static 'test'|'live' environment() `test` for fp_test_ keys (SRI pruebas), `live` for fp_live_ keys.

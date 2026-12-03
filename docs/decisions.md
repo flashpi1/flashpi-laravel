@@ -7,6 +7,33 @@ an entry says otherwise. Every entry is either the Flashpi product owner's or ma
 while implementing**. The owner confirmed every choice of the 2026-11-16 entries on that day,
 except where "The owner's answers" changes one.
 
+## 2026-12-03: flashpi/flashpi-php 0.4, exports and the new webhooks
+
+The SDK's 0.4.0, released on 2026-12-03, adds the bulk exports of documents
+(`$flashpi->exports`: create, get, list and the ZIP's download link), the deletion of a certificate
+(`issuers->certificates->delete()`) and three webhook types: `certificate.deleted` in its
+CertificateEventType, and `export.completed` and `export.failed` in a new ExportEventType. Like its
+0.2 and 0.3, it needs PHP 8.3. The owner decided (2026-12-03) that the package requires it, which
+replaces "every minor version of the SDK since 0.1" in the 2026-11-18 and 2026-11-17 entries.
+
+- **`"flashpi/flashpi-php": "^0.4"` and `"php": "^8.3"`.** Every app gets the same resources, the
+  same event classes and the same types; supporting the SDK's 0.1 to 0.3 would have left
+  `Flashpi::exports()` and the export's `data` type missing on some of them. Apps on PHP 8.2 keep
+  the package's 0.1.2, which still works: the new types reach them as `WebhookReceived`. PHP 8.2's
+  security support ends on 31 December 2026. It is committed as `feat!:`, which release-please
+  turns into 0.2.0 (`bump-minor-pre-major`), and `composer package:check` requires the new
+  constraints. CI drops its PHP 8.2 jobs: the matrix runs PHP 8.3 to 8.5, and the lowest and the
+  archive jobs that ran PHP 8.2 with Laravel 12 run PHP 8.3.
+- **`Flashpi::exports()`**: a `@method` tag on the facade, as for every resource of the client.
+- **The event classes** (**chosen while implementing**, as in the 2026-11-16 entry):
+  `CertificateDeleted` under `CertificateWebhookEvent`, and a new base class
+  `ExportWebhookEvent` (`data` is the SDK's `Export`) with `ExportCompleted` and `ExportFailed`.
+  `WebhookEvents::CLASSES` has 29 types, and the test that compares them with the SDK's lists reads
+  its ExportEventType too. An export's `data` never carries the ZIP's link: a listener asks
+  `Flashpi::exports()->downloadLink()` for one.
+- **The READMEs** require PHP 8.3, name `Flashpi::exports()` and `ExportWebhookEvent`, and list
+  the three types in the table of events.
+
 ## 2026-11-18: flashpi/flashpi-php 0.3
 
 The SDK's 0.3.0, released on 2026-11-18, follows the API: the last payment of a document may leave
