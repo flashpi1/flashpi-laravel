@@ -11,6 +11,7 @@ use Flashpi\Laravel\Events\AccountWebhookEvent;
 use Flashpi\Laravel\Events\CertificateWebhookEvent;
 use Flashpi\Laravel\Events\DocumentEmailBounced;
 use Flashpi\Laravel\Events\DocumentWebhookEvent;
+use Flashpi\Laravel\Events\ExportWebhookEvent;
 use Flashpi\Laravel\Events\InvoiceAuthorized;
 use Flashpi\Laravel\Events\WebhookEvent;
 use Flashpi\Laravel\Events\WebhookEvents;
@@ -34,6 +35,7 @@ final class WebhookEventsTest extends TestCase
         'DocumentEventType' => DocumentWebhookEvent::class,
         'CertificateEventType' => CertificateWebhookEvent::class,
         'AccountEventType' => AccountWebhookEvent::class,
+        'ExportEventType' => ExportWebhookEvent::class,
     ];
 
     public function testHasAClassForEveryWebhookTypeOfTheSdk(): void
@@ -48,7 +50,7 @@ final class WebhookEventsTest extends TestCase
 
         // A type the SDK adds must get its class here (and one it drops, lose it).
         self::assertSame($types, $known);
-        self::assertCount(26, $known);
+        self::assertCount(29, $known);
         // Thin payloads carry the same types.
         $thin = self::sdkTypes('EventThinType');
         sort($thin);

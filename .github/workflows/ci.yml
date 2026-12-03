@@ -17,9 +17,8 @@ concurrency:
 
 # Third-party actions are pinned to full commit SHAs (the comment is the release). No lock file is
 # committed: each job resolves the versions composer.json allows for its PHP and Laravel major,
-# which Orchestra Testbench picks (10 for Laravel 12, 11 for Laravel 13). The PHP version picks
-# flashpi/flashpi-php's: its 0.2 needs PHP 8.3, so the newest versions bring 0.1 on PHP 8.2 and
-# 0.2 on PHP 8.3 and later, and the lowest bring 0.1.0 on every PHP.
+# which Orchestra Testbench picks (10 for Laravel 12, 11 for Laravel 13). flashpi/flashpi-php is
+# its 0.4 on every PHP (8.3 and later): the newest 0.4.x, and 0.4.0 with the lowest versions.
 jobs:
   verify:
     name: Lint, analyse and test (PHP 8.5, Laravel 13)
@@ -78,13 +77,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.2', '8.3', '8.4', '8.5']
+        php: ['8.3', '8.4', '8.5']
         laravel: ['12', '13']
         guzzle: ['7', '8']
         exclude:
-          # Laravel 13 needs PHP 8.3.
-          - php: '8.2'
-            laravel: '13'
           # Laravel 12 allows Guzzle 7 only.
           - laravel: '12'
             guzzle: '8'
@@ -116,7 +112,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php: '8.2'
+          - php: '8.3'
             laravel: '12'
             guzzle: '7'
           - php: '8.5'
@@ -142,7 +138,7 @@ jobs:
           coverage: none
           tools: composer:v2
       # The oldest versions composer.json allows with each Laravel major: Laravel 12.71.0 with
-      # Testbench 10.0.0, and Laravel 13.40.0 with Testbench 11.0.0, with flashpi/flashpi-php 0.1.0
+      # Testbench 10.0.0, and Laravel 13.40.0 with Testbench 11.0.0, with flashpi/flashpi-php 0.4.0
       # and Guzzle 7.15.2 (psr7 2.13.0). Laravel 13 is also tested with Guzzle 8.3.0 (psr7 3.2.0,
       # promises 3.1.0): left alone, --prefer-lowest always picks Guzzle 7, as in flashpi-php.
       # Composer 2.9 and later skip versions with security advisories, here as for a user, so a
@@ -170,7 +166,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php: '8.2'
+          - php: '8.3'
             laravel: '12'
           - php: '8.5'
             laravel: '13'

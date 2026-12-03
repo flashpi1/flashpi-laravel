@@ -8,7 +8,7 @@ Flashpi team: ask before changing them.
 
 ## Setup
 
-PHP 8.2 or later with the curl, mbstring, pdo_sqlite and phar extensions, and
+PHP 8.3 or later with the curl, mbstring, pdo_sqlite and phar extensions, and
 [Composer](https://getcomposer.org/):
 
 ```bash
@@ -16,11 +16,9 @@ composer install
 ```
 
 `composer.lock` is not committed: a library is tested against the newest and the oldest versions
-`composer.json` allows. `composer install` resolves Laravel 13 and flashpi/flashpi-php 0.2 on PHP
-8.3 and later, and Laravel 12 and flashpi/flashpi-php 0.1 on PHP 8.2 (the SDK's 0.2 needs PHP 8.3);
-for Laravel 12 on a newer PHP, run `composer update --with "orchestra/testbench:^10.0"` (Testbench
-10 is Laravel 12's, 11 is Laravel 13's), and for the SDK's 0.1,
-`composer update --with "flashpi/flashpi-php:^0.1"`. Without PHP on your machine, run every command
+`composer.json` allows. `composer install` resolves Laravel 13 and the newest flashpi/flashpi-php
+0.4.x; for Laravel 12, run `composer update --with "orchestra/testbench:^10.0"` (Testbench 10 is
+Laravel 12's, 11 is Laravel 13's). Without PHP on your machine, run every command
 in the official images, for example
 `docker run --rm -v "$PWD":/app -w /app composer:2 composer install`, then
 `docker run --rm -v "$PWD":/app -w /app php:8.5-cli vendor/bin/phpunit`.
@@ -46,16 +44,16 @@ composer validate --strict && composer cs && composer analyse && composer test
 - Coverage: install pcov and run `php -d pcov.directory=. vendor/bin/phpunit --coverage-text`.
   pcov only measures `src/` unless told otherwise; `pcov.directory=.` counts the scripts too. CI
   fails below 95 % of lines.
-- CI runs the tests on PHP 8.2 to 8.5 with Laravel 12 and Guzzle 7, and on PHP 8.3 to 8.5 with
-  Laravel 13 (which needs PHP 8.3) with Guzzle 7 and with Guzzle 8: `composer update` resolves
+- CI runs the tests on PHP 8.3 to 8.5 with Laravel 12 and Guzzle 7, and with Laravel 13 with
+  Guzzle 7 and with Guzzle 8: `composer update` resolves
   Guzzle 8 with Laravel 13, and `composer update --with "guzzlehttp/guzzle:^7.15.2"` Guzzle 7. It
   also runs them on the oldest versions `composer.json` allows with each Laravel major:
   `composer update --prefer-lowest --prefer-stable --with "orchestra/testbench:^10.0"` installs
   Laravel 12.71.0, and `... --with "orchestra/testbench:^11.0"` Laravel 13.40.0, both with Guzzle
   7; add `--with "guzzlehttp/guzzle:^8.3"` to the second for Laravel 13 with Guzzle 8.3.0, which
   `--prefer-lowest` never picks on its own. Run `composer update` to go back to the newest. The
-  newest versions bring flashpi/flashpi-php 0.1 on PHP 8.2 and 0.2 on PHP 8.3 and later, and the
-  lowest its 0.1.0 on every PHP, so CI tests both with each Laravel major. With the lowest
+  newest versions bring the newest flashpi/flashpi-php 0.4.x, and the lowest its 0.4.0, so CI
+  tests both with each Laravel major. With the lowest
   versions, PHPStan checks `config`, `scripts` and `src` only: the lowest `symfony/polyfill-uuid`
   installs `random_compat`, whose `random_bytes()` has no return type, and the lowest Mockery
   (1.6.10) types `shouldReceive()` too loosely for the tests.
@@ -96,7 +94,7 @@ never `new Flashpi()`.
 ## Code conventions
 
 - English for code, identifiers, comments and commit messages.
-- PHP 8.2 or later, `declare(strict_types=1)` in every file, final classes, PHPStan at level max.
+- PHP 8.3 or later, `declare(strict_types=1)` in every file, final classes, PHPStan at level max.
 - The package requires PHP, `flashpi/flashpi-php` and Laravel's own components (`illuminate/*`,
   for Laravel 12 and 13) only; `composer package:check` refuses anything else. Every call to the
   API goes through the SDK: the package never builds a request or verifies a signature itself.
