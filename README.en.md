@@ -466,7 +466,7 @@ try {
 | `ApiException`                 | 402    | `insufficient_credits`                                                    |
 | `PermissionDeniedException`    | 403    | `key_read_only`, `key_scope_mismatch`, `ip_not_allowed`, `credits_frozen` |
 | `NotFoundException`            | 404    | `not_found`                                                               |
-| `ConflictException`            | 409    | `sequential_already_used`, `ride_not_available`                           |
+| `ConflictException`            | 409    | `sequential_already_used`, `certificate_required`, `ride_not_available`   |
 | `UnprocessableEntityException` | 422    | `validation_failed`, `total_mismatch`                                     |
 | `RateLimitException`           | 429    | `demo_issuer_quota_exceeded`, `account_email_limit_reached`               |
 | `InternalServerException`      | 5xx    | `internal_error`                                                          |
@@ -475,6 +475,27 @@ try {
 `insufficient_credits` (402) arrives when the account has no credits left for a live document
 (test documents stay free) and `credits_frozen` (403) when its credits are on hold while Flashpi
 reviews a payment (contact soporte@flashpi.com.ec). The SDK retries neither.
+
+When issuing, a `ConflictException` with `certificate_required`, `certificate_expired`,
+`certificate_not_yet_valid`, `certificate_blocked` or `certificate_revoked` means the issuer has no
+certificate that can sign in your key's mode (none accepted, or the reason of the newest one).
+Nothing was created and no sequential was used, and the SDK does not retry it: upload a valid
+certificate (or wait until Flashpi accepts the one it is verifying; a blocked one is checked again
+every hour), then issue again.
+
+A `validation_failed` lists in `$error->errors` every field that breaks an SRI rule, all together;
+each one's `message` gives the value that applies:
+
+| `code`                             | Field                        | What to do                                                                                                       |
+| ---------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `final_consumer_limit_exceeded`    | `customer.idType`            | An invoice to a final consumer totals at most USD 50.00 (VAT included): identify the buyer.                      |
+| `modified_document_not_authorized` | `modifiedDocument.number`    | The invoice is not authorized (the message gives its status): a credit note only modifies an authorized invoice. |
+| `date_mismatch`                    | `modifiedDocument.issueDate` | Send the invoice's issue date, the one in the message.                                                           |
+| `final_consumer_invoice`           | `modifiedDocument.number`    | Since 1 January 2026, an invoice to a final consumer cannot be corrected with a credit note.                     |
+| `credit_exceeds_invoice`           | `modifiedDocument.number`    | The credit notes would exceed the invoice's total: credit at most what the message says.                         |
+
+The last four apply to a credit note on an invoice Flashpi issued (the same issuer, mode and
+number, in your account); an invoice issued in another system is not checked.
 
 They all extend `FlashpiException`, which you also get when the configuration is missing:
 without `FLASHPI_API_KEY`, the first time you ask for the client; with a value that cannot be
