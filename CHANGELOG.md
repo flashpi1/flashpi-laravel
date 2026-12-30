@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.0](https://github.com/flashpi1/flashpi-laravel/compare/v0.2.0...v0.3.0) (2026-12-30)
+
+
+### Features
+
+* events for a certificate that expires soon or expired ([bcf050b](https://github.com/flashpi1/flashpi-laravel/commit/bcf050b54d9e808eb3ab956e4081dd652fcbf0ec))
+* events for a certificate that expires soon or expired ([8b3e407](https://github.com/flashpi1/flashpi-laravel/commit/8b3e4074165c7aaf0dca3448bb0e0dd7bbe1b6a0))
+* use flashpi/flashpi-php 0.5, with the links to ask for a signature ([1faf465](https://github.com/flashpi1/flashpi-laravel/commit/1faf465827c23acdbf6b4f89ee5e8ae3f9d0c080))
+
 ## [0.2.0](https://github.com/flashpi1/flashpi-laravel/compare/v0.1.2...v0.2.0) (2026-12-03)
 
 
