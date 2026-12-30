@@ -38,14 +38,6 @@ final class WebhookEventsTest extends TestCase
         'ExportEventType' => ExportWebhookEvent::class,
     ];
 
-    /**
-     * The types that have their class before the SDK lists them, by the list they belong to. Take
-     * each one out with the version of the SDK that lists it: a test fails while it stays here.
-     */
-    private const NOT_YET_IN_THE_SDK = [
-        'CertificateEventType' => ['certificate.expiring', 'certificate.expired'],
-    ];
-
     public function testHasAClassForEveryWebhookTypeOfTheSdk(): void
     {
         $types = [];
@@ -53,15 +45,11 @@ final class WebhookEventsTest extends TestCase
             $types = [...$types, ...self::sdkTypes($alias)];
         }
         sort($types);
-        $early = array_merge(...array_values(self::NOT_YET_IN_THE_SDK));
-        self::assertSame([], array_values(array_intersect($early, $types)), 'The SDK lists them now: take them out of NOT_YET_IN_THE_SDK');
-        $expected = [...$types, ...$early];
-        sort($expected);
         $known = array_keys(WebhookEvents::CLASSES);
         sort($known);
 
         // A type the SDK adds must get its class here (and one it drops, lose it).
-        self::assertSame($expected, $known);
+        self::assertSame($types, $known);
         self::assertCount(31, $known);
         // Thin payloads carry the same types.
         $thin = self::sdkTypes('EventThinType');
@@ -72,7 +60,7 @@ final class WebhookEventsTest extends TestCase
     public function testNamesEachClassAfterItsTypeAndItsCategory(): void
     {
         foreach (self::CATEGORIES as $alias => $base) {
-            foreach ([...self::sdkTypes($alias), ...self::NOT_YET_IN_THE_SDK[$alias] ?? []] as $type) {
+            foreach (self::sdkTypes($alias) as $type) {
                 $class = WebhookEvents::classFor($type);
                 self::assertNotNull($class, $type);
                 $studly = implode('', array_map(ucfirst(...), preg_split('/[._]/', $type) ?: []));

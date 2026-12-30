@@ -24,8 +24,8 @@ electrónica del SRI de Ecuador.
 - PHP 8.3 o superior.
 - El paquete instala [flashpi/flashpi-php](https://github.com/flashpi1/flashpi-php), el SDK
   oficial de PHP, que hace las llamadas a la API. Todo lo que explica su README (los tipos, los
-  reintentos, las listas) vale aquí. El paquete usa su 0.4 o una versión posterior dentro de la
-  0.4. El último pago de un comprobante puede ir sin `amount`, y Flashpi le pone lo que falta del
+  reintentos, las listas) vale aquí. El paquete usa su 0.5 o una versión posterior dentro de la
+  0.5. El último pago de un comprobante puede ir sin `amount`, y Flashpi le pone lo que falta del
   total ([reglas](https://flashpi.com.ec/docs/documents/#totales)).
 
 ## Instalación
@@ -313,6 +313,11 @@ haz que tus listeners se puedan repetir sin efectos dobles.
 Flashpi te avisa antes de que **venza una firma**: `CertificateExpiring` llega 30 y 7 días antes, y
 `CertificateExpired` cuando vence. `$event->fetch()['data']['validUntil']` es la fecha. No hay aviso
 si el emisor ya tiene otra firma que dura más.
+
+Para **pedirle la firma a su titular** sin que el .p12 ni la contraseña pasen por tu app, crea un
+enlace con `Flashpi::issuers()->certificateUploadLinks->create($issuerId)` y comparte su `url`, que
+solo viene en esa respuesta. Cuando se acepta la firma llega `CertificateVerified` o
+`CertificatePending` ([detalles](https://flashpi.com.ec/docs/certificates/#pedirle-la-firma-a-su-titular)).
 
 ### Listeners en cola
 

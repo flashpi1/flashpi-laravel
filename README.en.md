@@ -23,7 +23,7 @@ for Ecuador's SRI.
 - PHP 8.3 or later.
 - It installs [flashpi/flashpi-php](https://github.com/flashpi1/flashpi-php), the official PHP
   SDK, which makes the API calls. Everything its README explains (the types, the retries, the
-  lists) applies here. The package uses its 0.4, or a later 0.4.x. The last payment of a document
+  lists) applies here. The package uses its 0.5, or a later 0.5.x. The last payment of a document
   may leave out `amount`, and Flashpi gives it the rest of the total
   ([rules](https://flashpi.com.ec/docs/en/documents/#totals)).
 
@@ -310,6 +310,12 @@ listeners safe to run again.
 Flashpi tells you before a **signature expires**: `CertificateExpiring` comes 30 and 7 days before,
 and `CertificateExpired` when it expires. `$event->fetch()['data']['validUntil']` is the date. There
 is no notice when the issuer already has another signature that lasts longer.
+
+To **ask the holder for the signature** without the .p12 or its password going through your app,
+create a link with `Flashpi::issuers()->certificateUploadLinks->create($issuerId)` and share its
+`url`, which only that response has. When the signature is accepted you get `CertificateVerified`
+or `CertificatePending`
+([details](https://flashpi.com.ec/docs/en/certificates/#ask-the-holder-for-the-signature)).
 
 ### Queued listeners
 
