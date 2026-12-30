@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Flashpi\Laravel\Tests\Webhooks;
 
 use Flashpi\Exception\FlashpiException;
+use Flashpi\Laravel\Events\CertificateExpired;
+use Flashpi\Laravel\Events\CertificateExpiring;
 use Flashpi\Laravel\Events\CertificateRevoked;
 use Flashpi\Laravel\Events\InvoiceAuthorized;
 use Flashpi\Laravel\Events\WebhookReceived;
@@ -73,6 +75,23 @@ final class WebhookControllerTest extends WebhookTestCase
         Event::assertDispatched(CertificateRevoked::class, static fn(CertificateRevoked $event): bool => $event->data === $certificate
             && $event->environment === 'live'
             && $event->webhookId === 'b');
+    }
+
+    public function testDispatchesTheEventsOfACertificateThatExpires(): void
+    {
+        $certificate = ['id' => 'cert_1', 'status' => 'accepted', 'validUntil' => '2027-01-29T15:00:00.000Z'];
+        $events = $this->record([WebhookReceived::class, CertificateExpiring::class, CertificateExpired::class]);
+
+        $this->deliver(Webhook::event('certificate.expiring', $certificate, 'live'), 'a')->assertNoContent();
+        $this->deliver(Webhook::event('certificate.expired', $certificate, 'live'), 'b')->assertNoContent();
+
+        self::assertCount(4, $events);
+        self::assertInstanceOf(WebhookReceived::class, $events[0]);
+        self::assertInstanceOf(CertificateExpiring::class, $events[1]);
+        self::assertSame($certificate, $events[1]->data);
+        self::assertInstanceOf(WebhookReceived::class, $events[2]);
+        self::assertInstanceOf(CertificateExpired::class, $events[3]);
+        self::assertSame($certificate, $events[3]->data);
     }
 
     public function testDispatchesOnlyWebhookReceivedForAnUnknownType(): void

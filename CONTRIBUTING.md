@@ -17,7 +17,7 @@ composer install
 
 `composer.lock` is not committed: a library is tested against the newest and the oldest versions
 `composer.json` allows. `composer install` resolves Laravel 13 and the newest flashpi/flashpi-php
-0.4.x; for Laravel 12, run `composer update --with "orchestra/testbench:^10.0"` (Testbench 10 is
+0.5.x; for Laravel 12, run `composer update --with "orchestra/testbench:^10.0"` (Testbench 10 is
 Laravel 12's, 11 is Laravel 13's). Without PHP on your machine, run every command
 in the official images, for example
 `docker run --rm -v "$PWD":/app -w /app composer:2 composer install`, then
@@ -52,7 +52,7 @@ composer validate --strict && composer cs && composer analyse && composer test
   Laravel 12.71.0, and `... --with "orchestra/testbench:^11.0"` Laravel 13.40.0, both with Guzzle
   7; add `--with "guzzlehttp/guzzle:^8.3"` to the second for Laravel 13 with Guzzle 8.3.0, which
   `--prefer-lowest` never picks on its own. Run `composer update` to go back to the newest. The
-  newest versions bring the newest flashpi/flashpi-php 0.4.x, and the lowest its 0.4.0, so CI
+  newest versions bring the newest flashpi/flashpi-php 0.5.x, and the lowest its 0.5.0, so CI
   tests both with each Laravel major. With the lowest
   versions, PHPStan checks `config`, `scripts` and `src` only: the lowest `symfony/polyfill-uuid`
   installs `random_compat`, whose `random_bytes()` has no return type, and the lowest Mockery

@@ -41,6 +41,8 @@ final class WebhookEvents
         'certificate.revoked' => CertificateRevoked::class,
         'certificate.reactivated' => CertificateReactivated::class,
         'certificate.deleted' => CertificateDeleted::class,
+        'certificate.expiring' => CertificateExpiring::class,
+        'certificate.expired' => CertificateExpired::class,
         'account.email_paused' => AccountEmailPaused::class,
         'account.email_resumed' => AccountEmailResumed::class,
         'export.completed' => ExportCompleted::class,

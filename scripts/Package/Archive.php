@@ -27,10 +27,10 @@ final class Archive
     public const OPTIONAL = ['CHANGELOG.md'];
 
     /**
-     * What composer.json must require, besides Laravel's components: the SDK's 0.4, the first with
-     * exports and the certificate and export webhooks, which needs PHP 8.3.
+     * What composer.json must require, besides Laravel's components: the SDK's 0.5, the first with
+     * the certificate upload links and the expiry webhooks, which needs PHP 8.3.
      */
-    public const REQUIRE = ['php' => '^8.3', 'flashpi/flashpi-php' => '^0.4'];
+    public const REQUIRE = ['php' => '^8.3', 'flashpi/flashpi-php' => '^0.5'];
 
     /** The Laravel majors the package supports, as each illuminate/* requirement must name them. */
     public const LARAVEL = '/\A\^12\.\d+(?:\.\d+)? \|\| \^13\.\d+(?:\.\d+)?\z/';

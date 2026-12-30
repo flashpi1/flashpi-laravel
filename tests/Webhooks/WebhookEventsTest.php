@@ -50,7 +50,7 @@ final class WebhookEventsTest extends TestCase
 
         // A type the SDK adds must get its class here (and one it drops, lose it).
         self::assertSame($types, $known);
-        self::assertCount(29, $known);
+        self::assertCount(31, $known);
         // Thin payloads carry the same types.
         $thin = self::sdkTypes('EventThinType');
         sort($thin);

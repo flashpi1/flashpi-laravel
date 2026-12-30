@@ -7,6 +7,18 @@ an entry says otherwise. Every entry is either the Flashpi product owner's or ma
 while implementing**. The owner confirmed every choice of the 2026-11-16 entries on that day,
 except where "The owner's answers" changes one.
 
+## 2026-12-30: flashpi/flashpi-php 0.5, the links to ask for a signature and the expiry webhooks
+
+The SDK's 0.5.0, released on 2026-12-30, adds `issuers->certificateUploadLinks` (create, get, list
+and revoke) and two webhook types in its CertificateEventType: `certificate.expiring` and
+`certificate.expired`. The owner decided to release the package after it.
+
+- **`"flashpi/flashpi-php": "^0.5"`** (**chosen while implementing**, for the reason the owner gave
+  for `^0.4` in the 2026-12-03 entry, which it replaces): every app gets the same resources and
+  types. The 0.5 breaks nothing and needs the same PHP 8.3.
+- **`CertificateExpiring` and `CertificateExpired`**, under `CertificateWebhookEvent`, which makes
+  31 types. The links need no code here: `Flashpi::issuers()` already gives the SDK's resource.
+
 ## 2026-12-03: flashpi/flashpi-php 0.4, exports and the new webhooks
 
 The SDK's 0.4.0, released on 2026-12-03, adds the bulk exports of documents
