@@ -301,7 +301,7 @@ momento),
 | `withholding.authorized`, `withholding.rejected`                   | `WithholdingAuthorized`, `WithholdingRejected`                     | El documento          |
 | `document.ride.generated`, `document.ride.failed`                  | `DocumentRideGenerated`, `DocumentRideFailed`                      | El documento          |
 | `document.email.sent`, `.delivered`, `.bounced`, `.complained`, `.failed` | `DocumentEmailSent`, `DocumentEmailDelivered`, `DocumentEmailBounced`, `DocumentEmailComplained`, `DocumentEmailFailed` | El documento |
-| `certificate.verified`, `.pending`, `.blocked`, `.revoked`, `.reactivated`, `.deleted` | `CertificateVerified`, `CertificatePending`, `CertificateBlocked`, `CertificateRevoked`, `CertificateReactivated`, `CertificateDeleted` | El certificado |
+| `certificate.verified`, `.pending`, `.blocked`, `.revoked`, `.reactivated`, `.deleted`, `.expiring`, `.expired` | `CertificateVerified`, `CertificatePending`, `CertificateBlocked`, `CertificateRevoked`, `CertificateReactivated`, `CertificateDeleted`, `CertificateExpiring`, `CertificateExpired` | El certificado |
 | `account.email_paused`, `account.email_resumed`                    | `AccountEmailPaused`, `AccountEmailResumed`                        | El envío de correo    |
 | `export.completed`, `export.failed`                                | `ExportCompleted`, `ExportFailed`                                  | La exportación        |
 | Cualquiera, también los que esta versión no conoce                 | `WebhookReceived`                                                  | Lo que envió la API   |
@@ -309,6 +309,10 @@ momento),
 `WebhookReceived` llega con cada entrega, antes del evento de su tipo: sirve para registrar
 todas, o para tipos nuevos que esta versión aún no tiene. La entrega llega al menos una vez:
 haz que tus listeners se puedan repetir sin efectos dobles.
+
+Flashpi te avisa antes de que **venza una firma**: `CertificateExpiring` llega 30 y 7 días antes, y
+`CertificateExpired` cuando vence. `$event->fetch()['data']['validUntil']` es la fecha. No hay aviso
+si el emisor ya tiene otra firma que dura más.
 
 ### Listeners en cola
 

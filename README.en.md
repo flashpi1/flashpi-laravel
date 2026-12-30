@@ -298,7 +298,7 @@ whole body) and `webhookId`. Every class is in `Flashpi\Laravel\Events`:
 | `withholding.authorized`, `withholding.rejected`                   | `WithholdingAuthorized`, `WithholdingRejected`                     | The document          |
 | `document.ride.generated`, `document.ride.failed`                  | `DocumentRideGenerated`, `DocumentRideFailed`                      | The document          |
 | `document.email.sent`, `.delivered`, `.bounced`, `.complained`, `.failed` | `DocumentEmailSent`, `DocumentEmailDelivered`, `DocumentEmailBounced`, `DocumentEmailComplained`, `DocumentEmailFailed` | The document |
-| `certificate.verified`, `.pending`, `.blocked`, `.revoked`, `.reactivated`, `.deleted` | `CertificateVerified`, `CertificatePending`, `CertificateBlocked`, `CertificateRevoked`, `CertificateReactivated`, `CertificateDeleted` | The certificate |
+| `certificate.verified`, `.pending`, `.blocked`, `.revoked`, `.reactivated`, `.deleted`, `.expiring`, `.expired` | `CertificateVerified`, `CertificatePending`, `CertificateBlocked`, `CertificateRevoked`, `CertificateReactivated`, `CertificateDeleted`, `CertificateExpiring`, `CertificateExpired` | The certificate |
 | `account.email_paused`, `account.email_resumed`                    | `AccountEmailPaused`, `AccountEmailResumed`                        | The email sending     |
 | `export.completed`, `export.failed`                                | `ExportCompleted`, `ExportFailed`                                  | The export            |
 | Any, including those this version does not know                    | `WebhookReceived`                                                  | What the API sent     |
@@ -306,6 +306,10 @@ whole body) and `webhookId`. Every class is in `Flashpi\Laravel\Events`:
 `WebhookReceived` comes with every delivery, before the event of its type: use it to record them
 all, or for new types this version has no class for yet. Delivery is at least once: make your
 listeners safe to run again.
+
+Flashpi tells you before a **signature expires**: `CertificateExpiring` comes 30 and 7 days before,
+and `CertificateExpired` when it expires. `$event->fetch()['data']['validUntil']` is the date. There
+is no notice when the issuer already has another signature that lasts longer.
 
 ### Queued listeners
 
